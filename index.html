@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Heart Particles + Comets</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+
+  <div class="ui">
+    <label>Частиц: <span id="count"></span></label>
+    <div class="row">
+      <button id="burst">Взрыв 💥</button>
+      <button id="toggle">Пауза ⏯</button>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+  <script>
+    // Привязка клика: скрыть вопрос — показать стих с анимацией
+    window.addEventListener('DOMContentLoaded', () => {
+      const prompt = document.getElementById('prompt');
+      const poem = document.getElementById('poem');
+      if (!prompt || !poem) return;
+      prompt.addEventListener('click', () => {
+        prompt.classList.add('hide');
+        poem.classList.add('show');
+        poem.setAttribute('aria-hidden', 'false');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+html,body{
+  height:100%;
+  margin:0;
+  background: radial-gradient(ellipse at center, #0b0b12 0%, #07070b 40%, #000 100%);
+  overflow:hidden;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color:#fff;
+}
+#scene{ width:100vw; height:100vh; display:block; }
+
+/* Панелька снизу (как было) */
+.ui{
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  backdrop-filter: blur(6px);
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 12px;
+  padding: 10px 12px;
+  user-select: none;
+  z-index: 10;
+}
+.ui .row{ display:flex; gap:8px; margin-top:8px;}
+.ui button{
+  background:#ff2d55; border:none; color:#fff;
+  padding:8px 12px; border-radius:10px; cursor:pointer; font-weight:600;
+}
+.ui button:hover{ filter:brightness(1.1); }
+
+/* ====== Оверлей с вопросом и стихом ====== */
+.overlay{
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;        /* канвас взаимодействует, но… */
+  z-index: 5;
+}
+.prompt, .poem{ pointer-events: auto; } /* …эти элементы кликабельны */
+
+.prompt{
+  max-width: min(86vw, 720px);
+  text-align: center;
+  padding: 12px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.25);
+  background: rgba(255,255,255,.06);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-weight: 700;
+  font-size: clamp(16px, 2.3vw, 24px);
+  line-height: 1.25;
+  text-shadow: 0 1px 10px rgba(255, 70, 110, .35);
+  cursor: pointer;
+  transition: transform .25s ease, opacity .25s ease, background .25s ease;
+}
+.prompt:hover{ transform: translateY(-2px); background: rgba(255,255,255,.10); }
+.prompt.hide{ opacity: 0; transform: scale(.95); pointer-events: none; }
+
+.poem{
+  max-width: min(86vw, 760px);
+  padding: clamp(10px, 2vw, 18px) clamp(12px, 2.2vw, 22px);
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.2);
+  background: rgba(10,10,14,.45);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 40px rgba(255, 80, 120, .15);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .5s ease, transform .5s ease;
+  pointer-events: none;
+}
+.poem.show{
+  opacity: 1; transform: none; pointer-events: auto;
+}
+
+.poem p{
+  margin: .2em 0;
+  font-size: clamp(14px, 2vw, 20px);
+  line-height: 1.35;
+  opacity: 0;
+  transform: translateY(8px);
+}
+.poem.show p{
+  animation: fadeUp .9s ease forwards;
+}
+
+/* Пошаговая задержка строк */
+.poem.show p:nth-child(1){ animation-delay: .05s }
+.poem.show p:nth-child(2){ animation-delay: .15s }
+.poem.show p:nth-child(3){ animation-delay: .25s }
+.poem.show p:nth-child(4){ animation-delay: .35s }
+.poem.show p:nth-child(5){ animation-delay: .55s }
+.poem.show p:nth-child(6){ animation-delay: .65s }
+.poem.show p:nth-child(7){ animation-delay: .75s }
+.poem.show p:nth-child(8){ animation-delay: .85s }
+.poem.show p:nth-child(9){ animation-delay: 1.05s }
+.poem.show p:nth-child(10){ animation-delay: 1.15s }
+.poem.show p:nth-child(11){ animation-delay: 1.25s }
+.poem.show p:nth-child(12){ animation-delay: 1.35s }
+.poem.show p:nth-child(13){ animation-delay: 1.55s }
+
+@keyframes fadeUp{
+  from{ opacity:0; transform: translateY(8px) }
+  to  { opacity:1; transform: none }
+}
